@@ -1,4 +1,4 @@
-game.utils.getBrowserPrefix = function() {
+export function getBrowserPrefix() {
   "use strict";
   var styles = window.getComputedStyle(document.documentElement, ""),
     pre = (Array.prototype.slice
@@ -13,4 +13,4 @@ game.utils.getBrowserPrefix = function() {
     css: ["-" + pre + "-"],
     js: [pre[0].toUpperCase() + pre.substr(1)]
   };
-};
+}

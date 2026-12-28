@@ -1,4 +1,4 @@
-game.metricsUpdate = function() {
+export function metricsUpdate() {
   "use strict";
 
   this.metrics = this.metrics || {};
@@ -137,4 +137,4 @@ game.metricsUpdate = function() {
     this.utils.editCSSRule(cssPrefix + " ." + this.config.labels.TILE_INNER_CLASS, "backgroundSize", bgSize);
   }
 
-};
+}

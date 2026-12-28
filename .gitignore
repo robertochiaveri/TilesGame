@@ -1,27 +1,14 @@
-# ===================
-# MacOSX hidden files
-# ===================
-
+# OS
 .DS_Store
 
-
-# ====
-# SASS
-# ====
-
-*.sass-cache*
-
-
-# ============
 # Dependencies
-# ============
-
 node_modules
 bower_components
 
+# Build output
+dist
+build
+*.sass-cache*
 
-# =====================================
-# Bower config file with proxy settings
-# =====================================
-
+# Logs
 *.log

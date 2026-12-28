@@ -1,4 +1,4 @@
-game.utils.removeClass = function(element, cls) {
+export function removeClass(element, cls) {
   "use strict";
 
   var regexp = new RegExp("\\b" + cls + "\\b", "g");
@@ -6,4 +6,4 @@ game.utils.removeClass = function(element, cls) {
   element.className = element.className.replace(regexp, "");
 
   return element.className.replace(/  +/g, " ");
-};
+}

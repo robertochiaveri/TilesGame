@@ -1,3 +1,7 @@
+@use "reset" as *;
+@use "vars" as *;
+@use "colors" as *;
+
 %full-size {
   display: block;
   width: 100%;
@@ -24,11 +28,7 @@ body {
 
   img {
     @extend %full-size;
-
-    html.cssfilters & {
-      filter: blur(20px) brightness(80%);
-    }
-
+    filter: blur(20px) brightness(80%);
   }
 }
 

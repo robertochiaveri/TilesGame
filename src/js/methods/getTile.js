@@ -1,4 +1,4 @@
-game.getTile = function(param) {
+export function getTile(param) {
   "use strict";
 
   var target = null,
@@ -67,4 +67,4 @@ game.getTile = function(param) {
 
 
   }
-};
+}

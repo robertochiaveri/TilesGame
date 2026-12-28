@@ -1,4 +1,4 @@
-game.utils.getAverage = function(arr) {
+export function getAverage(arr) {
   "use strict";
 
   return arr.reduce(function(p, c) {

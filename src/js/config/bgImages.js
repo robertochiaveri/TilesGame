@@ -1,5 +1,5 @@
 /* background images config */
-game.config.bgImages = {
+export var bgImages = {
   defaultProvider: "unsplash_simple",
   providers: {
     "unsplash_simple": {

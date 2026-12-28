@@ -1,4 +1,4 @@
-game.loadGame = function(type) {
+export function loadGame(type) {
   "use strict";
   if (!this.config.useLstorage) {
     return false;
@@ -66,4 +66,4 @@ game.loadGame = function(type) {
 
   console.log("cannot find any saved game");
   return false;
-};
+}

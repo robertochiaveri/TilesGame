@@ -1,4 +1,4 @@
-game.utils.cloneObj = function(obj) {
+export function cloneObj(obj) {
   "use strict";
   if (null === obj || "object" !== typeof obj) return obj;
   var copy = obj.constructor();
@@ -7,4 +7,4 @@ game.utils.cloneObj = function(obj) {
       attr] = obj[attr];
   }
   return copy;
-};
+}

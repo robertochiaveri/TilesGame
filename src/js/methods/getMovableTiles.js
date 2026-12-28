@@ -1,4 +1,4 @@
-game.getMovableTiles = function(params) {
+export function getMovableTiles(params) {
   "use strict";
   var direction = params.direction,
     pushing = params.pushing,
@@ -27,4 +27,4 @@ game.getMovableTiles = function(params) {
 
   };
   return this.runtime.movableTiles;
-};
+}

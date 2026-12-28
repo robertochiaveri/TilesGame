@@ -1,4 +1,4 @@
-game.deselectTile = function() {
+export function deselectTile() {
   "use strict";
 
   var tile = this.isTile(this.runtime.selectedTile);
@@ -142,4 +142,4 @@ game.deselectTile = function() {
     saveGame: !!tilesMoved
   });
 
-};
+}

@@ -1,5 +1,5 @@
 /* keycodes abstractions */
-game.config.keycodes = {
+export var keycodes = {
   KEY_ARROW_LEFT: 37,
   KEY_ARROW_UP: 38,
   KEY_ARROW_RIGHT: 39,

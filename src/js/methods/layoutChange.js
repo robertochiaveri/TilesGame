@@ -1,4 +1,4 @@
-game.layoutChange = function() {
+export function layoutChange() {
   "use strict";
 
   this.deselectTile();
@@ -8,4 +8,4 @@ game.layoutChange = function() {
 
 
   console.log("Tiles deselected, metrics updated and game refreshed after a layout change.");
-};
+}

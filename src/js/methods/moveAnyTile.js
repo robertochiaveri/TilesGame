@@ -1,4 +1,4 @@
-game.moveAnyTile = function(params) {
+export function moveAnyTile(params) {
   "use strict";
 
   var tiles = (params.pushing === true) ? this.getMovableTiles({
@@ -29,4 +29,4 @@ game.moveAnyTile = function(params) {
   });
 
   return tiles;
-};
+}

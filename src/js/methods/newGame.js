@@ -1,4 +1,4 @@
-game.newGame = function() {
+export function newGame() {
   "use strict";
 
   var animationDuration = 2000;
@@ -52,4 +52,4 @@ game.newGame = function() {
     context.start();
 
   }, animationDuration * 0.85, this);
-};
+}

@@ -1,4 +1,6 @@
-game.changeBg = function(params) {
+import { game } from "../game.js";
+
+export function changeBg(params) {
   "use strict";
 
   switch (this.config.bgImages.defaultProvider) {

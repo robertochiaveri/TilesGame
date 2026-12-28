@@ -1,4 +1,4 @@
-game.utils.createCSSClass = function(selector, style) {
+export function createCSSClass(selector, style) {
   "use strict";
   if (!document.styleSheets) {
     return false;
@@ -73,4 +73,4 @@ game.utils.createCSSClass = function(selector, style) {
 
     styleSheet.insertRule(selector + "{" + style + "}", 0);
   }
-};
+}
