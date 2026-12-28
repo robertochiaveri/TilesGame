@@ -15,13 +15,23 @@ body {
 
 #game-wrapper {
   @include meyer-reset;
-  position: relative;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  box-sizing: border-box;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  overflow: hidden;
 }
 
 #bg {
   @extend %full-size;
   position: absolute;
   top: 0;
+  right: 0;
+  bottom: 0;
   left: 0;
   pointer-events: none;
   pointer-events: auto;
@@ -32,7 +42,6 @@ body {
   }
 }
 
-#game-wrapper,
 #game,
 #board {
   @extend %full-size;
