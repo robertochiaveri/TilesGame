@@ -1,6 +1,6 @@
 /* Throttle from underscore --- http://underscorejs.org/docs/underscore.html */
 
-game.utils.throttle = function(func, wait, options) {
+export function throttle(func, wait, options) {
   "use strict";
 
   var _now = Date.now || function() {
@@ -37,4 +37,4 @@ game.utils.throttle = function(func, wait, options) {
     return result;
   };
 
-};
+}

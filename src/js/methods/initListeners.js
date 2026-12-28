@@ -1,4 +1,4 @@
-game.initListeners = function() {
+export function initListeners() {
   "use strict";
 
   // BEGIN TOUCH/CLICK EVENTS
@@ -218,4 +218,4 @@ game.initListeners = function() {
     this
   );
 
-};
+}

@@ -1,4 +1,4 @@
-game.utils.getAverageRGB = function(img) {
+export function getAverageRGB(img) {
   "use strict";
 
   var canvas = document.createElement('canvas');
@@ -43,4 +43,4 @@ game.utils.getAverageRGB = function(img) {
     b: b
   };
 
-};
+}

@@ -1,4 +1,4 @@
-game.utils.editCSSRule = function(ruleClass, property, newValue) {
+export function editCSSRule(ruleClass, property, newValue) {
 
   "use strict";
 
@@ -21,4 +21,4 @@ game.utils.editCSSRule = function(ruleClass, property, newValue) {
 
   }
   return null;
-};
+}

@@ -1,4 +1,4 @@
-game.gravity = function() {
+export function gravity() {
   "use strict";
 
   if (this.config.tilesFallAfterLayoutChange) {
@@ -9,4 +9,4 @@ game.gravity = function() {
     })
   };
   console.log("Gravity could have moved one or more tiles.");
-};
+}

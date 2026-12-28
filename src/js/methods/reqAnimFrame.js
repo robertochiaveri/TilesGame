@@ -1,4 +1,6 @@
-game.addMovingTile = function(tileObj, cssString) {
+import { game } from "../game.js";
+
+export function addMovingTile(tileObj, cssString) {
   "use strict";
 
   if (typeof this.runtime.movingTiles !== "object") {
@@ -8,10 +10,10 @@ game.addMovingTile = function(tileObj, cssString) {
   this.runtime.movingTiles[tileObj.id] = cssString;
   return this.runtime.movingTiles;
 
-};
+}
 
 
-game.renderMovingTiles = function() {
+export function renderMovingTiles() {
 
   var movingTiles = game.runtime.movingTiles;
 

@@ -1,4 +1,4 @@
-game.moveTile = function(tile, params) {
+export function moveTile(tile, params) {
   "use strict";
 
   tile = this.isTile(tile);
@@ -41,4 +41,4 @@ game.moveTile = function(tile, params) {
   }
 
   return true;
-};
+}

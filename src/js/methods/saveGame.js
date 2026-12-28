@@ -1,4 +1,4 @@
-game.saveGame = function(type) {
+export function saveGame(type) {
   "use strict";
   if (!this.config.useLstorage) {
     return false;
@@ -43,4 +43,4 @@ game.saveGame = function(type) {
   localStorage.setItem(this.config.labels.SAVEDGAMES_LABEL, JSON.stringify(savedGames));
 
   console.log("game saved (" + type + ")");
-};
+}

@@ -1,4 +1,4 @@
-game.animate = function(params) {
+export function animate(params) {
   "use strict";
 
   if (
@@ -76,4 +76,4 @@ game.animate = function(params) {
   };
   this.utils.addClass(params.element, this.config.labels.ANIMATED_LABEL);
   params.element.style.cssText += CSSstyleDeclaration;
-};
+}

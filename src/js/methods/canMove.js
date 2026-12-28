@@ -1,4 +1,4 @@
-game.canMove = function(tile) {
+export function canMove(tile) {
   "use strict";
   tile = this.isTile(tile) || null;
 
@@ -24,4 +24,4 @@ game.canMove = function(tile) {
   }
 
   return false;
-};
+}

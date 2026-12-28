@@ -1,4 +1,4 @@
-game.utils.isArray = function(arr) {
+export function isArray(arr) {
   "use strict";
 
   if (typeof arr === "object") {
@@ -7,4 +7,4 @@ game.utils.isArray = function(arr) {
 
   return false;
 
-};
+}

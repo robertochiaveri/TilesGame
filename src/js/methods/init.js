@@ -1,4 +1,4 @@
-game.init = function() {
+export function init() {
   "use strict";
 
   this.runtime = {
@@ -33,4 +33,4 @@ game.init = function() {
     this.start(); // set the game as started. from this moment on the game checks if the user has won
   }
 
-};
+}

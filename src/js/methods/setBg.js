@@ -1,6 +1,6 @@
-game.getClosestColor = getClosestColor; /* Bower dependency included in the main .js */
+import { game } from "../game.js";
 
-game.setBgImage = function(params) {
+export function setBgImage(params) {
   "use strict";
 
   if (!document.createElement || typeof params.imgUrl !== "string") {
@@ -31,15 +31,15 @@ game.setBgImage = function(params) {
 
   return true;
 
-};
+}
 
-game.unsetBgImage = function() {
+export function unsetBgImage() {
   this.unApplyBgImage();
   this.unApplyBgColor();
   console.log("Background image and colors removed.");
 }
 
-game.handleBgImageLoaded = function(event, context) {
+export function handleBgImageLoaded(event, context) {
 
   console.log("background image loading complete");
   context.utils.stopListeningTo(event.target, "load", context.runtime.eventListeners);
@@ -57,17 +57,17 @@ game.handleBgImageLoaded = function(event, context) {
     console.log("The average color for this image is too dark (" + averageRGB.r + "," + averageRGB.g + "," + averageRGB.b + "), better to load another...");
   }
 
-};
+}
 
-game.handleBgImageError = function(event, context) {
+export function handleBgImageError(event, context) {
 
   console.log("background image loading ERROR", event);
   context.utils.stopListeningTo(event.target, "load", context.runtime.eventListeners);
   context.utils.stopListeningTo(event.target, "error", context.runtime.eventListeners);
 
-};
+}
 
-game.applyBgImage = function(img) {
+export function applyBgImage(img) {
 
   "use strict";
 
@@ -99,9 +99,9 @@ game.applyBgImage = function(img) {
 
   document.getElementById(this.config.labels.BACKGROUND_CONTAINER_ID).innerHTML = "";
 
-};
+}
 
-game.unApplyBgImage = function() {
+export function unApplyBgImage() {
 
   "use strict";
 
@@ -122,7 +122,7 @@ game.unApplyBgImage = function() {
   }
 }
 
-game.adjustColor = function(rgb, mode, amount) {
+export function adjustColor(rgb, mode, amount) {
   "use strict";
 
   if (typeof rgb === "undefined") {
@@ -168,9 +168,9 @@ game.adjustColor = function(rgb, mode, amount) {
 
   };
 
-};
+}
 
-game.applyBgColor = function(rgb) {
+export function applyBgColor(rgb) {
 
   "use strict";
 
@@ -197,7 +197,7 @@ game.applyBgColor = function(rgb) {
   this.runtime.backgroundImage.averageHEX_darker = hexDarkVal;
   this.runtime.backgroundImage.averageHEX_brighter = hexBrightVal;
 
-  this.runtime.backgroundImage.blackish = (getClosestColor(hexVal, ["#000", "#FFF"]) == "#000");
+  this.runtime.backgroundImage.blackish = (0.299 * rgb.r + 0.587 * rgb.g + 0.114 * rgb.b) < 128;
   this.runtime.backgroundImage.whiteish = !this.runtime.backgroundImage.blackish;
 
   document.getElementById(this.config.labels.BACKGROUND_CONTAINER_ID).style.backgroundColor = rgbVal;
@@ -223,9 +223,9 @@ game.applyBgColor = function(rgb) {
 
   };
 
-};
+}
 
-game.unApplyBgColor = function() {
+export function unApplyBgColor() {
 
   "use strict";
 

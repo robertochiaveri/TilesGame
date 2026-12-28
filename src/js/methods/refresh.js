@@ -1,4 +1,6 @@
-game.refresh = function(params) {
+import { game } from "../game.js";
+
+export function refresh(params) {
   "use strict";
 
   var tileID,
@@ -79,4 +81,4 @@ game.refresh = function(params) {
   if (params.saveGame === true) {
     this.saveGame();
   }
-};
+}

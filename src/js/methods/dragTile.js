@@ -1,4 +1,6 @@
-game.dragTile = function(event) {
+import { game } from "../game.js";
+
+export function dragTile(event) {
   "use strict";
 
   if (!this.runtime.running) {
@@ -231,4 +233,4 @@ game.dragTile = function(event) {
 
   }
 
-};
+}

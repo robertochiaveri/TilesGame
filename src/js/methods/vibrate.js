@@ -1,4 +1,4 @@
-game.vibrate = function(reasonToVibrate) {
+export function vibrate(reasonToVibrate) {
   "use strict";
 
   if (this.config.vibration) {
@@ -43,4 +43,4 @@ game.vibrate = function(reasonToVibrate) {
 
   }
 
-};
+}

@@ -1,4 +1,4 @@
-game.utils.roundTo = function(input, num) {
+export function roundTo(input, num) {
   "use strict";
   var resto = input % num;
   if (resto <= (num / 2)) {
@@ -6,4 +6,4 @@ game.utils.roundTo = function(input, num) {
   } else {
     return input + num - resto;
   }
-};
+}

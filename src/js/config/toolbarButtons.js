@@ -1,5 +1,5 @@
 /* keycodes abstractions */
-game.config.toolbarButtons = [{
+export var toolbarButtons = [{
   id: "new",
   description: "New game",
   handler: function() {

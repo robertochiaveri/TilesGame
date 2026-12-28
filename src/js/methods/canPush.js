@@ -1,4 +1,4 @@
-game.canPush = function(tile) {
+export function canPush(tile) {
   "use strict";
   tile = this.isTile(tile) || false;
 
@@ -58,4 +58,4 @@ game.canPush = function(tile) {
   }
 
   return false;
-};
+}

@@ -1,4 +1,4 @@
-game.utils.stopListeningTo = function(element, eventType, listenersList) {
+export function stopListeningTo(element, eventType, listenersList) {
   "use strict";
 
 
@@ -32,4 +32,4 @@ game.utils.stopListeningTo = function(element, eventType, listenersList) {
     return false;
   }
 
-};
+}

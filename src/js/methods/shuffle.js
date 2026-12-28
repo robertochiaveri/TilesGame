@@ -1,4 +1,4 @@
-game.shuffle = function(n, refresh) {
+export function shuffle(n, refresh) {
   "use strict";
 
   console.log("shuffle");
@@ -48,4 +48,4 @@ game.shuffle = function(n, refresh) {
     });
   }
 
-};
+}

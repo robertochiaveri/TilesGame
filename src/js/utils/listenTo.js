@@ -1,4 +1,4 @@
-game.utils.listenTo = function(element, eventType, fn, listenersList, context) {
+export function listenTo(element, eventType, fn, listenersList, context) {
   "use strict";
 
   if (!element || element === null) {
@@ -96,4 +96,4 @@ game.utils.listenTo = function(element, eventType, fn, listenersList, context) {
     listenersList[id][eventType] = fnWrapper;
 
   }
-};
+}

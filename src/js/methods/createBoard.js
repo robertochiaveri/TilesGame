@@ -1,4 +1,4 @@
-game.createBoard = function() {
+export function createBoard() {
   "use strict";
   //    - creates the board, the tiles objects and the html 
 
@@ -77,4 +77,4 @@ game.createBoard = function() {
 
   this.saveGame(this.config.labels.SORTEDSAVE_LABEL);
 
-};
+}

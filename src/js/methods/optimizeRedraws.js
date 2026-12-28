@@ -1,4 +1,4 @@
-game.optimizeRedraws = function(state) {
+export function optimizeRedraws(state) {
   "use strict";
 
   var elements = [

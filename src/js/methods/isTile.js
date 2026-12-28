@@ -1,4 +1,4 @@
-game.isTile = function(tile) {
+export function isTile(tile) {
   "use strict";
 
   if (tile === null || tile === undefined) {
@@ -27,4 +27,4 @@ game.isTile = function(tile) {
       break;
   }
   return tile;
-};
+}

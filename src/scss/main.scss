@@ -1,8 +1,8 @@
-@import "reset";
-@import "vars";
-@import "colors";
-@import "animations";
-@import "game";
+@use "reset" as *;
+@use "vars" as *;
+@use "colors" as *;
+@use "animations";
+@use "game" as *;
 
 html, body {
   @extend %full-size;

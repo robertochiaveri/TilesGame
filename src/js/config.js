@@ -1,4 +1,4 @@
-game.config = {
+export var config = {
 
   /*
     size of the board, in tiles

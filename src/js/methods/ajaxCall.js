@@ -1,4 +1,4 @@
-game.ajaxCall = function(url) {
+export function ajaxCall(url) {
   "use strict";
 
   var xmlhttp;
@@ -22,7 +22,7 @@ game.ajaxCall = function(url) {
   xmlhttp.send();
 
 
-};
+}
 
 
 function jsonpCall(url, callback) {

@@ -1,7 +1,7 @@
 /*
   abstraction for IDs, CLASSES and so on
  */
-game.config.labels = {
+export var labels = {
 
   /* 
     id of the main wrapper of the page 

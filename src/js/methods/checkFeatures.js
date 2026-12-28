@@ -1,4 +1,6 @@
-game.checkFeatures = function() {
+import { game } from "../game.js";
+
+export function checkFeatures() {
   "use strict";
 
 
@@ -10,14 +12,38 @@ game.checkFeatures = function() {
     return false;
   }
 
-  /*
-    if the device supports it use 3D transforms
-    (which should be hardware accellerated)
-    instead of 2D transforms
-   */
-  this.config.useCSStransitions = Modernizr.csstransitions;
+  function supportsCSSProperty(prop) {
+    var style = document.documentElement && document.documentElement.style;
+    if (!style) {
+      return false;
+    }
+    var capitalized = prop.charAt(0).toUpperCase() + prop.slice(1);
+    return (
+      prop in style ||
+      ("Webkit" + capitalized) in style ||
+      ("Moz" + capitalized) in style ||
+      ("O" + capitalized) in style ||
+      ("ms" + capitalized) in style
+    );
+  }
 
-  if (!this.config.useCSStransitions)  {
+  function supportsLocalStorage() {
+    try {
+      var testKey = "__tilesgame_test__";
+      window.localStorage.setItem(testKey, "1");
+      window.localStorage.removeItem(testKey);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  /*
+    use CSS transitions when supported by the browser
+   */
+  this.config.useCSStransitions = supportsCSSProperty("transition");
+
+  if (!this.config.useCSStransitions) {
 
     console.log("css transitions are disabled");
 
@@ -33,14 +59,17 @@ game.checkFeatures = function() {
     (which should be hardware accellerated)
     instead of 2D transforms
    */
-  this.config.use3Dtransforms = Modernizr.csstransforms3d;
+  this.config.use3Dtransforms = (
+    (window.CSS && window.CSS.supports && window.CSS.supports("transform", "translate3d(0,0,0)")) ||
+    supportsCSSProperty("perspective")
+  );
 
 
   /*
     if the devive supports it, use HTML5
     localStorage to save games
    */
-  this.config.useLstorage = Modernizr.localstorage;
+  this.config.useLstorage = supportsLocalStorage();
 
 
   this.config.useVibration = true;
@@ -50,7 +79,7 @@ game.checkFeatures = function() {
     if the devive supports it, use CSS3
     animations
    */
-  this.config.useCssAnimations = Modernizr.cssanimations;
+  this.config.useCssAnimations = supportsCSSProperty("animationName");
 
 
   /*
@@ -72,4 +101,4 @@ game.checkFeatures = function() {
   */
   this.config.useReqAnimFrame = !!window.requestAnimationFrame;
 
-};
+}

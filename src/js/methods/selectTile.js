@@ -1,4 +1,4 @@
-game.selectTile = function(tile, event) {
+export function selectTile(tile, event) {
   "use strict";
 
   if (!this.runtime.running) {
@@ -160,4 +160,4 @@ game.selectTile = function(tile, event) {
     //console.log("selected",tile);
 
   }
-};
+}
