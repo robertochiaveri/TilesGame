@@ -67,7 +67,8 @@ export function initListeners() {
         event.type === "touchend" &&
         context.config.autoFullscreenOnMobile &&
         !context.runtime.fullscreenAttempted &&
-        !context.utils.detectFullscreen()
+        !context.utils.detectFullscreen() &&
+        /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "")
       ) {
         context.runtime.fullscreenAttempted = true;
         var el = document.documentElement;
