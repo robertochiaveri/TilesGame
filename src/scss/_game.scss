@@ -42,7 +42,7 @@ body {
   position: absolute;
   z-index: 10;
   background-color: $background_board--outside;
-  border-radius: $board-border-radius-outer;
+  border-radius: $tile-border-radius + $game-frame-padding;
   box-shadow: 0 0 0.3em rgba(0, 0, 0, 1), 0 0 0.1em rgba(0, 0, 0, 1);
   transition: box-shadow 0.2s 1s;
 
@@ -54,11 +54,12 @@ body {
 }
 
 #board {
-
   position: relative;
-  box-shadow: 0 0 0 $tiles-spacing $background_board--inside;
-  border-radius: $board-border-radius-inner;
-  background: $background_board--inside;
+  border: $tiles-spacing solid $background_board--inside;
+  margin: -$tiles-spacing;
+  border-radius: $tile-border-radius + $tiles-spacing;
+  background-color: $background_board--inside;
+  background-clip: padding-box;
 
 
   .tile {
@@ -88,7 +89,7 @@ body {
       background-repeat: no-repeat;
       background-origin: border-box;
       background-clip: padding-box;
-      border-radius: $board-border-radius-inner + $tiles-spacing;
+      border-radius: $tile-border-radius;
       transition-property: background-color, transform;
       transition-duration: 50ms;
       transition-timing-function: ease-out;
