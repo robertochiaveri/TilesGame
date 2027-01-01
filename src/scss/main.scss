@@ -6,12 +6,6 @@
 
 html, body {
   @extend %full-size;
-  height: 100%;
-  height: 100dvh;
-  margin: 0;
-  padding: 0;
-  overscroll-behavior: none;
-  touch-action: none;
 }
 
 body {
