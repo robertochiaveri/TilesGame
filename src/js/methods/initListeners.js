@@ -63,28 +63,6 @@ export function initListeners() {
     "touchend mouseup",
     function(event, context) {
 
-      if (
-        event.type === "touchend" &&
-        context.config.autoFullscreenOnMobile &&
-        !context.runtime.fullscreenAttempted &&
-        !context.utils.detectFullscreen() &&
-        /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "")
-      ) {
-        context.runtime.fullscreenAttempted = true;
-        var el = document.documentElement;
-        var request = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
-        if (request) {
-          try {
-            var fsResult = request.call(el);
-            if (fsResult && typeof fsResult["catch"] === "function") {
-              fsResult["catch"](function() {});
-            }
-          } catch (e) {
-            // Fullscreen blocked or unsupported by the browser
-          }
-        }
-      }
-
       if (typeof context.runtime.selectedTile === "undefined" || context.runtime.selectedTile === null) {
         return false;
       }
@@ -164,76 +142,59 @@ export function initListeners() {
       this);
   }
 
-  function dispatchLayoutChange() {
-    var layoutEvent;
-    if (typeof Event === "function") {
-      layoutEvent = new Event("layoutChange");
-    } else {
-      layoutEvent = document.createEvent("Event");
-      layoutEvent.initEvent("layoutChange", true, true);
-    }
-    window.dispatchEvent(layoutEvent);
-  }
-
   // resize event will fire a layoutChange event
   this.utils.listenTo(window,
     "resize",
-    dispatchLayoutChange,
+    function(event, context) {
+
+      var event = new Event('layoutChange');
+      window.dispatchEvent(event);
+    },
     this.runtime.eventListeners,
     this
   );
 
-  // orientationchange event will fire a layoutChange event
+  // resize event will fire a layoutChange event
   this.utils.listenTo(window,
     "orientationchange",
-    dispatchLayoutChange,
-    this.runtime.eventListeners,
-    this
-  );
-
-  // visualViewport resize fires on mobile when browser toolbars collapse/expand
-  if (window.visualViewport && window.visualViewport.addEventListener) {
-    window.visualViewport.addEventListener("resize", dispatchLayoutChange);
-  }
-
-  // fullscreenchange updates metrics immediately when entering/leaving fullscreen
-  this.utils.listenTo(document,
-    "fullscreenchange webkitfullscreenchange",
     function(event, context) {
-      context.config.launchedAsApp = context.utils.detectFullscreen();
-      dispatchLayoutChange();
+
+      var event = new Event('layoutChange');
+      window.dispatchEvent(event);
     },
     this.runtime.eventListeners,
     this
   );
 
-  // layoutChange custom event: fired when resized, rotated, or toolbar visibility changes
+
+  // layoutChange custom event: fired when resized or rotated
   this.utils.listenTo(window,
     "layoutChange",
-    function(event, context) {
+    this.utils.debounce(
 
-      console.log("layout change detected, handling it using optimizeRedraws...");
+      function(event, context) {
 
-      if (context.config.useOptimizeRedraws && context.runtime.resizeTimer === -1) {
-        context.optimizeRedraws("on");
-      }
-
-      if (context.runtime.resizeTimer !== -1) {
-        clearTimeout(context.runtime.resizeTimer);
-      }
-
-      context.runtime.resizeTimer = window.setTimeout(function() {
-
-        context.runtime.resizeTimer = -1;
-        context.layoutChange();
+        console.log("layout change detected, handling it using optimizeRedraws...");
 
         if (context.config.useOptimizeRedraws) {
-          context.optimizeRedraws("off");
+          context.optimizeRedraws("on");
         }
 
-      }, 250);
+        if (context.runtime.resizeTimer !== -1) {
+          clearTimeout(context.runtime.resizeTimer);
+        }
 
-    },
+        context.runtime.resizeTimer = window.setTimeout(function(context) {
+
+          context.layoutChange();
+
+          if (context.config.useOptimizeRedraws) {
+            context.optimizeRedraws("off");
+          }
+
+        }, 600, context);
+
+      }, 500, true),
     this.runtime.eventListeners,
     this
   );

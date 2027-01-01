@@ -5,29 +5,14 @@ export function metricsUpdate() {
 
   var wrapperHTML = document.getElementById(this.config.labels.WRAPPER_ID); // main wrapper html element
   var gameHTML = document.getElementById(this.config.labels.GAME_ID); // game div html element
-  var style = window.getComputedStyle ? window.getComputedStyle(wrapperHTML, null) : null;
-  var safeTop = style ? (parseFloat(style.paddingTop) || 0) : 0;
-  var safeRight = style ? (parseFloat(style.paddingRight) || 0) : 0;
-  var safeBottom = style ? (parseFloat(style.paddingBottom) || 0) : 0;
-  var safeLeft = style ? (parseFloat(style.paddingLeft) || 0) : 0;
-
-  var viewportWidth = wrapperHTML.clientWidth;
-  var viewportHeight = wrapperHTML.clientHeight;
-  if (window.visualViewport && (!window.visualViewport.scale || Math.abs(window.visualViewport.scale - 1) < 0.01)) {
-    viewportWidth = Math.min(viewportWidth, Math.floor(window.visualViewport.width));
-    viewportHeight = Math.min(viewportHeight, Math.floor(window.visualViewport.height));
-  } else if (window.innerHeight && window.innerHeight > 0) {
-    viewportHeight = Math.min(viewportHeight, window.innerHeight);
-  }
-
-  var wrapperWidth = Math.max(0, viewportWidth - safeLeft - safeRight);
-  var wrapperHeight = Math.max(0, viewportHeight - safeTop - safeBottom);
+  var wrapperWidth = wrapperHTML.offsetWidth;
+  var wrapperHeight = wrapperHTML.offsetHeight;
   var cssPrefix = "#" + this.config.labels.BOARD_ID;
 
   // save values in metrics obj
   this.metrics.transforms3Dsupport = (this.config.use3Dtransforms) ? ["3d", ",0"] : ["", ""]; // allows transformations 2d and 3d
   this.metrics.wrapperOrientation = (wrapperWidth >= wrapperHeight) ? this.config.labels.LANDSCAPE : this.config.labels.PORTRAIT;
-  this.metrics.wrapperRatio = wrapperHeight > 0 ? (wrapperWidth / wrapperHeight) : 1;
+  this.metrics.wrapperRatio = wrapperWidth / wrapperHeight;
   this.metrics.pixelRatio = (window.devicePixelRatio > 1) ? window.devicePixelRatio : 1;
 
 
@@ -67,25 +52,33 @@ export function metricsUpdate() {
     pixels: 0
   };
 
-  // use the limiting viewport side so landscape fills full usable height (minus margin and bezel)
-  // while still fitting cleanly when width is the tighter dimension
-  var baseSize = Math.min(wrapperWidth, wrapperHeight);
-  this.metrics.borderSize.pixels = Math.round(baseSize / 100 * this.config.borderSize);
-  this.metrics.marginH.pixels = Math.round(baseSize / 100 * this.metrics.marginH.percent);
-  this.metrics.marginV.pixels = Math.round(baseSize / 100 * this.metrics.marginV.percent);
+  // depending on orientation, calculate board size to optimize space
+  // board will always be a square, so calculate width first
+  if (this.metrics.wrapperOrientation === this.config.labels.LANDSCAPE) {
 
-  var maxBoardWidth = Math.max(0, wrapperWidth - this.metrics.borderSize.pixels * 2 - this.metrics.marginH.pixels * 2);
-  var maxBoardHeight = Math.max(0, wrapperHeight - this.metrics.borderSize.pixels * 2 - this.metrics.marginV.pixels * 2);
-  var rawHeight = Math.min(maxBoardHeight, maxBoardWidth / this.metrics.boardRatio);
+    this.metrics.height = this.utils.roundTo(wrapperHeight / 100 * (100 - this.config.borderSize * 2 - this.metrics.marginV.percent * 2), this.config.size.h);
+    this.metrics.width = this.metrics.height;
 
-  this.metrics.height = Math.max(this.config.size.v, Math.floor(rawHeight / this.config.size.v) * this.config.size.v);
-  this.metrics.width = Math.max(this.config.size.h, Math.floor((this.metrics.height * this.metrics.boardRatio) / this.config.size.h) * this.config.size.h);
+    this.metrics.borderSize.pixels = Math.round(wrapperHeight / 100 * this.config.borderSize);
+    this.metrics.marginH.pixels = Math.round(wrapperHeight / 100 * this.metrics.marginH.percent);
+    this.metrics.marginV.pixels = Math.round(wrapperHeight / 100 * this.metrics.marginV.percent);
 
-  // center #game (content + padding on both sides) inside the safe area
-  var totalWidth = this.metrics.width + this.metrics.borderSize.pixels * 2;
-  var totalHeight = this.metrics.height + this.metrics.borderSize.pixels * 2;
-  this.metrics.left = Math.round(safeLeft + (wrapperWidth - totalWidth) / 2);
-  this.metrics.top = Math.round(safeTop + (wrapperHeight - totalHeight) / 2);
+    this.metrics.left = Math.round((wrapperWidth - this.metrics.width - this.metrics.borderSize.pixels - this.metrics.marginH.pixels) / 2);
+    this.metrics.top = Math.round((this.metrics.wrapperSize[this.metrics.wrapperOrientation].height - this.metrics.height - this.metrics.borderSize.pixels - this.metrics.marginV.pixels) / 2);
+
+  } else {
+
+    this.metrics.width = this.utils.roundTo(wrapperWidth / 100 * (100 - this.config.borderSize * 2 - this.metrics.marginH.percent * 2), this.config.size.v);
+    this.metrics.height = this.metrics.width;
+
+    this.metrics.borderSize.pixels = Math.round(wrapperWidth / 100 * this.config.borderSize);
+    this.metrics.marginH.pixels = Math.round(wrapperWidth / 100 * this.metrics.marginH.percent);
+    this.metrics.marginV.pixels = Math.round(wrapperWidth / 100 * this.metrics.marginV.percent);
+
+    this.metrics.left = Math.round((wrapperWidth - this.metrics.width - this.metrics.borderSize.pixels - this.metrics.marginH.pixels) / 2);
+    this.metrics.top = Math.round((this.metrics.wrapperSize[this.metrics.wrapperOrientation].height - this.metrics.height - this.metrics.borderSize.pixels - this.metrics.marginV.pixels) / 2);
+
+  }
 
   // with the board size, get the tile size
   this.metrics.tileWidth = Math.round(this.metrics.width / this.config.size.h);

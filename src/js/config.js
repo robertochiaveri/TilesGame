@@ -95,10 +95,6 @@ export var config = {
    */
   tilesFallAfterLayoutChange: true,
 
-  /*
-    request browser fullscreen on first touch on supported mobile browsers
-    (works on Android Chrome; ignored where unsupported such as iPhone Safari tabs)
-   */
-  autoFullscreenOnMobile: true
+
 
 };
