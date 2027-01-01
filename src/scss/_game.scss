@@ -65,7 +65,6 @@ body {
     position: absolute;
     cursor: pointer;
     transform: translateZ(0);
-    transform-style: preserve-3d;
     backface-visibility: hidden;
 
     &:focus {
@@ -83,10 +82,12 @@ body {
       @extend %full-size;
       margin: 0;
       box-sizing: border-box;
-      box-shadow: 0 0 0 $tiles-spacing $background_board--inside inset;
-      background: $background_tiles;
+      border: $tiles-spacing solid $background_board--inside;
+      background-color: $background_tiles;
       background-size: auto;
       background-repeat: no-repeat;
+      background-origin: border-box;
+      background-clip: padding-box;
       border-radius: $board-border-radius-inner + $tiles-spacing;
       transition-property: background-color, transform;
       transition-duration: 50ms;
@@ -95,7 +96,10 @@ body {
 
     .number {
       @extend %full-size;
-      line-height: 200%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
       text-align: center;
       font-family: sans-serif;
       color: $fontColor_tiles;
@@ -109,8 +113,8 @@ body {
     &:active {
 
       .inner {
-        will-change: transform, transition, background;
-        background: $background_tiles--pressed;        
+        will-change: transform, background-color;
+        background-color: $background_tiles--pressed;
         transform: scale(0.97);
         transition: none;
       }
@@ -124,7 +128,7 @@ body {
     &.even-row.odd-col,
     &.odd-row.even-col {
       .inner {
-        background: $background_tiles--alternate;
+        background-color: $background_tiles--alternate;
       }
       .number {
         color: $fontColor_tiles--alternate;
@@ -132,9 +136,11 @@ body {
     }
 
     &.even-row.odd-col.pressed,
+    &.even-row.odd-col:active,
+    &.odd-row.even-col.pressed,
     &.odd-row.even-col:active {
       .inner {
-        background: $background_tiles--alternate--pressed;
+        background-color: $background_tiles--alternate--pressed;
       }
       .number {
         color: $fontColor_tiles--alternate--pressed;
