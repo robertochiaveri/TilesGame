@@ -101,6 +101,13 @@ function copyFonts() {
   });
 }
 
+function copyManifest() {
+  var manifestSrc = path.join(srcDir, "manifest.webmanifest");
+  if (fs.existsSync(manifestSrc)) {
+    fs.copyFileSync(manifestSrc, path.join(distDir, "manifest.webmanifest"));
+  }
+}
+
 async function run() {
   fs.rmSync(distDir, { recursive: true, force: true });
   ensureDir(distDir);
@@ -109,6 +116,7 @@ async function run() {
   await buildJS();
   buildHTML();
   copyFonts();
+  copyManifest();
 
   console.log("Build completed (" + (isDev ? "dev" : "production") + ") -> dist/");
 }
