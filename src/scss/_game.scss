@@ -53,7 +53,7 @@ body {
   }
 }
 
-#board {
+#game-wrapper #board {
   position: relative;
   border: $tiles-spacing solid $background_board--inside;
   margin: -$tiles-spacing;
